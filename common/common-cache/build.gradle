@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 基础依赖：纯Java工具 + Spring基础
+    api project(':common:common-core')
+    api project(':common:common-spring')
+
+    // 核心缓存依赖（Redis为主，Spring生态，BOM管理版本）
+    implementation  'org.springframework.boot:spring-boot-starter-data-redis'
+    // 连接池(Spring生态，BOM管理版本)
+    implementation  'org.apache.commons:commons-pool2'
+
+    // 可选：本地缓存（Caffeine，引用toml中的版本）
+    implementation libs.caffeine
+
+    // 测试依赖：复用common-spring的test基础，补充Redis测试
+    testImplementation project(':common:common-spring')
+}
+
+// 测试配置
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    systemProperty "spring.profiles.active", "test"
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

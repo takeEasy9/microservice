@@ -1,0 +1,32 @@
+plugins {
+    id 'java-library' // 仅新增这个插件，适配通用工具库的api/implementation区分
+}
+
+// 2. 依赖配置（仅保留子模块专属依赖，版本全靠父项目BOM/toml管理）
+dependencies {
+    // 核心工具类依赖（api表示可传递给下游模块）
+    api libs.guava
+    api libs.commonsLang3
+    api libs.commonsIO
+
+    // 测试依赖：父项目已配置junit基础依赖，此处无需重复声明junit-bom/platform-launcher
+    testImplementation libs.junit.jupiter
+}
+
+// 3. 仅保留子模块专属的打包优化（父项目已有基础打包配置，此处补充源码/javadoc jar）
+java {
+    // 父项目已配置JDK版本，此处仅补充生成源码/文档jar（工具库专属）
+    withJavadocJar()
+    withSourcesJar()
+}
+
+
+// 4. 可选：若子模块需要特殊的jar manifest配置（无特殊需求可删除此块）
+// jar {
+//     manifest {
+//         attributes(
+//             "Implementation-Title": project.name,
+//             "Implementation-Version": project.version
+//         )
+//     }
+// }

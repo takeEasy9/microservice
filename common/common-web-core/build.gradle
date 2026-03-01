@@ -1,0 +1,14 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 核心依赖：纯Java工具 + Spring基础（复用common-spring的所有能力）
+    api project(':common:common-core')
+    api project(':common:common-spring')
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    jvmArgs '-Dfile.encoding=UTF-8'
+}

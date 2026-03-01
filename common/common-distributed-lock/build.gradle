@@ -1,0 +1,22 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 基础依赖：仅纯Java工具 + Spring基础（无common-cache）
+    api project(':common:common-core')
+    api project(':common:common-spring')
+
+    // Redisson核心依赖（独立Redis客户端，无需common-cache）
+    implementation libs.redisson.spring.boot.starter
+
+    // 测试依赖：仅复用common-spring的test基础，补充Redis测试
+    testImplementation project(':common:common-spring')
+}
+
+// 测试配置
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    systemProperty "spring.profiles.active", "test"
+    jvmArgs '-Dfile.encoding=UTF-8'
+}

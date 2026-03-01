@@ -1,0 +1,31 @@
+// common层级专属配置(仅保留根项目未覆盖的规则)
+allprojects {
+    configurations.configureEach {
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12'
+        exclude group: 'log4j', module: 'log4j'
+    }
+}
+
+subprojects {
+    // 完全删除dependencyManagement里的guava/commons-lang3声明
+    dependencyManagement {
+        // 依赖管理仅补充common专属规则
+        dependencies {
+            // 此处为空，仅保留结构(若无需补充其他版本，可直接删除dependencyManagement块)
+        }
+    }
+    // 补充common子模块专属的源码/javadoc jar生成(工具库必需)
+    java {
+        withJavadocJar()
+        withSourcesJar()
+    }
+    // 让所有common子模块的测试编译类路径继承上游的testImplementation
+    configurations {
+        testCompileClasspath.extendsFrom testImplementation
+    }
+
+    // Jar命名优化(适配common模块前缀)
+    tasks.withType(Jar).configureEach {
+        archiveBaseName = "common-${project.name.split(':')[-1]}"
+    }
+}

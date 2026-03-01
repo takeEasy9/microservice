@@ -1,0 +1,27 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 生产依赖：纯Java工具 + Spring基础 + Web规范
+    api project(':common:common-core')
+    api project(':common:common-spring')
+    api project(':common:common-web-core')
+
+    // 核心远程调用依赖(Feign，Spring Cloud BOM管理版本)
+    api 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    // Feign配套：连接池（引用toml中的版本）
+    api libs.feign.okhttp
+
+    // 测试依赖：仅复用common-spring的test基础，补充Feign测试
+    testImplementation project(':common:common-spring')
+    testImplementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+}
+
+// 测试配置
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    systemProperty "spring.profiles.active", "test"
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+

@@ -1,0 +1,18 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 核心依赖：通用API契约 + WebFlux核心（生产依赖）
+    api project(':common:common-web-core')
+    api 'org.springframework.boot:spring-boot-starter-webflux'
+
+    // 测试依赖：
+    testImplementation project(':common:common-web-core')
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    systemProperty "spring.profiles.active", "test"
+    jvmArgs '-Dfile.encoding=UTF-8'
+}

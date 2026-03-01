@@ -1,0 +1,30 @@
+[versions]
+# 基础版本
+java = "21"                          # JDK版本
+spring-boot = "3.5.11"
+spring-dependency-management = "1.1.7"
+spring-cloud-self = "2025.1.1"
+spring-cloud-alibaba = "2025.1.0.0"
+
+# 非Spring生态依赖版本统一管理
+guava = "33.5.0-jre"
+commons-lang3 = "3.20.0"
+commons-io = "2.21.0"
+# 新增：非Spring生态依赖版本（统一管理）
+redisson = "4.2.0"
+caffeine = "3.2.3"
+feign-okhttp = "13.9.2"
+
+[libraries]
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter"}
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+commonsLang3 = { module = "org.apache.commons:commons-lang3", version.ref = "commons-lang3" }
+commonsIO = { module = "commons-io:commons-io", version.ref = "commons-io" }
+redisson-spring-boot-starter = { group = "org.redisson", name = "redisson-spring-boot-starter", version.ref = "redisson" }
+caffeine = { group = "com.github.ben-manes.caffeine", name = "caffeine", version.ref = "caffeine" }
+feign-okhttp = { group = "io.github.openfeign", name = "feign-okhttp", version.ref = "feign-okhttp" }
+
+[plugins]
+# 第三方插件：保留版本配置
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }

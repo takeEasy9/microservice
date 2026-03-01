@@ -1,0 +1,109 @@
+// 插件统一从libs.versions.toml加载版本，避免硬编码
+plugins {
+    // 核心内置插件：直接声明，无版本、无alias
+    id 'java'
+    id 'idea'
+    alias(libs.plugins.spring.boot) apply false
+    alias(libs.plugins.spring.dependency.management) apply false
+}
+
+// IDEA插件配置（仅根项目配置，子模块继承）
+idea {
+    module {
+        downloadJavadoc = true
+        downloadSources = true
+    }
+}
+
+// 所有项目（根+子模块）的公共配置
+allprojects {
+    group = "com.microservice"
+    version = "1.0-SNAPSHOT"
+    description = "Spring Cloud 微服务项目"
+
+    // 仓库配置（统一阿里云镜像，提升下载速度）
+    repositories {
+        mavenLocal()
+        maven { url "https://maven.aliyun.com/repository/public" }
+        mavenCentral()
+    }
+
+    // JDK 21配置（全局统一）
+    java {
+        sourceCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+        targetCompatibility = JavaVersion.toVersion(libs.versions.java.get())
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(libs.versions.java.get())
+        }
+    }
+
+    // 全局编码配置（覆盖编译、测试、资源文件，彻底解决中文乱码）
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = "UTF-8"
+        options.compilerArgs += ["-Xlint:unchecked", "-parameters"] // 保留参数名+编译警告
+        options.fork = true // 启用编译进程隔离，提升稳定性
+        options.failOnError = true // 编译错误立即失败，避免隐藏问题
+    }
+
+
+    // 测试编译编码（避免测试代码中文乱码）
+    tasks.withType(JavaCompile).tap {
+        configureEach {
+            if (name.contains("test")) {
+                options.encoding = "UTF-8"
+            }
+        }
+    }
+}
+
+// 仅子模块的通用配置（根项目无需依赖/测试配置）
+subprojects {
+    apply plugin: 'java'
+    apply plugin: "io.spring.dependency-management"
+
+    // 依赖版本管理（复用BOM，避免版本冲突）
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:${libs.versions.spring.boot.get()}"
+            mavenBom "org.springframework.cloud:spring-cloud-dependencies:${libs.versions.spring.cloud.self.get()}"
+            mavenBom "com.alibaba.cloud:spring-cloud-alibaba-dependencies:${libs.versions.spring.cloud.alibaba.get()}"
+        }
+    }
+
+    dependencies {
+        // 复用toml中的版本，且slf4j-api已在SpringBoot BOM中，可省略版本
+        // SpringBoot 3+推荐JUnit5，移除JUnit4，统一使用JUnit5
+        testImplementation libs.junit.jupiter
+        testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    }
+
+    // 测试任务配置（仅子模块生效）
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        testLogging {
+            events "passed", "skipped", "failed"
+            showStackTraces = true // 显示异常堆栈
+            showCauses = true // 显示异常原因
+        }
+        // 测试失败不中断构建（可选，便于查看所有失败用例）
+        ignoreFailures = false
+    }
+
+    // Jar打包优化（统一命名+排除无用文件）
+    tasks.withType(Jar).configureEach {
+        archiveBaseName = project.name
+        archiveVersion = project.version
+        // 排除无用文件，减小jar体积
+        exclude "META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA"
+    }
+
+    // 性能优化：启用Gradle并行编译（正确方式）
+    tasks.withType(JavaCompile).configureEach {
+        options.forkOptions.jvmArgs += ["-XX:ParallelGCThreads=4"] // 配置JVM并行编译线程
+    }
+}
+
+// 根项目test任务修复：禁用而非删除（Gradle8.x标准写法）
+tasks.named("test") {
+    enabled = false
+}

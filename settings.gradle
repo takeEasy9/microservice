@@ -1,0 +1,30 @@
+// 添加 pluginManagement 配置块(必须放在文件最上方)
+pluginManagement {
+    // 1. 配置插件仓库（优先阿里云镜像，提升下载速度）
+    repositories {
+        gradlePluginPortal() // Gradle官方插件仓库（兜底）
+        mavenLocal()         // 本地Maven仓库
+        maven { url "https://maven.aliyun.com/repository/public" } // 阿里云镜像
+        mavenCentral()       // 中央仓库
+    }
+}
+rootProject.name = 'microservice'
+// 声明common模块
+include ':common:common-core'
+include ':common:common-call'
+include ':common:common-cache'
+include ':common:common-db'
+include ':common:common-mq'
+include ':common:common-spring'
+include 'gateway'
+include 'services:user-auth-center'
+include 'common:common-distributed-lock'
+findProject(':common:common-distributed-lock')?.name = 'common-distributed-lock'
+findProject(':common:common-web')?.name = 'common-web'
+include 'common:common-web-core'
+findProject(':common:common-web-core')?.name = 'common-web-core'
+include 'common:common-web-flux'
+findProject(':common:common-web-flux')?.name = 'common-web-flux'
+include 'common:common-web-mvc'
+findProject(':common:common-web-mvc')?.name = 'common-web-mvc'
+

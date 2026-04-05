@@ -1,0 +1,29 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'com.microservice'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 基础依赖：只依赖最底层 common-core（无Spring）
+    implementation project(':common:common-core')
+
+    // 1. 手动获取 traceId/spanId、埋点（必须）
+    api libs.skywalking.toolkit.trace
+    // 2. Logback 集成：日志输出 traceId（不会与SpringBoot自带logback冲突）
+    api libs.skywalking.toolkit.logback
+    // 仅编译时需要运行时Spring已提供)
+    compileOnly 'org.slf4j:slf4j-api'
+}
+
+// 测试配置
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    systemProperty "spring.profiles.active", "test"
+    jvmArgs '-Dfile.encoding=UTF-8'
+}

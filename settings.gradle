@@ -27,4 +27,8 @@ include 'common:common-web-flux'
 findProject(':common:common-web-flux')?.name = 'common-web-flux'
 include 'common:common-web-mvc'
 findProject(':common:common-web-mvc')?.name = 'common-web-mvc'
+include 'common:common-log'
+findProject(':common:common-log')?.name = 'common-log'
+include 'common:common-spring-cloud'
+findProject(':common:common-spring-cloud')?.name = 'common-spring-cloud'
 

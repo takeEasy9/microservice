@@ -4,8 +4,8 @@ plugins {
 
 dependencies {
     // 基础依赖：仅纯Java工具 + Spring基础（无common-cache）
-    api project(':common:common-core')
-    api project(':common:common-spring')
+    implementation project(':common:common-core')
+    implementation project(':common:common-spring')
 
     // Redisson核心依赖（独立Redis客户端，无需common-cache）
     implementation libs.redisson.spring.boot.starter

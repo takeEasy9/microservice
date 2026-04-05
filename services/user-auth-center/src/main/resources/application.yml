@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: user-auth-center
+  profiles:
+    active: dev
+  config:
+    import: optional:nacos:${spring.application.name}-${spring.profiles.active}.yaml?namespace=${spring.profiles.active}
+  cloud:
+    nacos:
+      username: nacos
+      password:
+      discovery:
+        enable: true
+        server-addr: localhost:8848
+        namespace: 43d54d9e-51a9-48d3-bb17-46af689e62fe
+        group: GILGAMESH_DEV_GROUP
+        cluster-name: shanghai #物理机房/区域
+        server-identity-key: nacos_server_2026
+        server-identity-value:
+        # 服务元数据
+        metadata:
+          version: 1.0.0
+          env: ${spring.profiles.active}
+        # 服务权重
+        weight: 1
+        # 是否注册
+        register-enabled: true
+        # 心跳间隔
+        heart-beat-interval: 5000
+        # 心跳超时
+        heart-beat-timeout: 15000
+        # 实例删除超时
+        ip-delete-timeout: 30000
+    # 配置中心配置
+      config:
+        server-addr: localhost:8848
+        namespace: 43d54d9e-51a9-48d3-bb17-46af689e62fe
+        group: GILGAMESH_DEV_GROUP
+        file-extension: yaml
+          # 配置加密核心
+          #encryption:
+          #enabled: true
+          #algorithm: aes
+          # 生产环境：用环境变量注入，--NACOS_ENCRYPT_KEY=xxxx
+        #key: ${NACOS_ENCRYPT_KEY}
+        # 配置加密核心
+        server-identity-key: nacos_server_2026
+        server-identity-value:
+        # 配置刷新
+        refresh-enabled: true
+# Nacos 客户端日志配置
+nacos:
+  client:
+    log:
+      # 日志目录
+      dir: ${user.dir}/logs/nacos
+      # 日志级别
+      level: info

@@ -4,8 +4,8 @@ plugins {
 
 dependencies {
     // 基础依赖：纯Java工具 + Spring基础
-    api project(':common:common-core')
-    api project(':common:common-spring')
+    implementation project(':common:common-core')
+    implementation project(':common:common-spring')
 
     // 核心缓存依赖（Redis为主，Spring生态，BOM管理版本）
     implementation  'org.springframework.boot:spring-boot-starter-data-redis'
@@ -24,9 +24,4 @@ tasks.withType(Test).configureEach {
     useJUnitPlatform()
     systemProperty "spring.profiles.active", "test"
     jvmArgs '-Dfile.encoding=UTF-8'
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
 }

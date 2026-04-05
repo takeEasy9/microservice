@@ -68,6 +68,13 @@ subprojects {
             mavenBom "org.springframework.cloud:spring-cloud-dependencies:${libs.versions.spring.cloud.self.get()}"
             mavenBom "com.alibaba.cloud:spring-cloud-alibaba-dependencies:${libs.versions.spring.cloud.alibaba.get()}"
         }
+        // 版本管理, 统一管理版本号，不引入真实 jar 包
+        dependencies {
+            // mysql 数据库驱动
+            dependency libs.mysql.driver.get().toString()
+            // 连接池
+            dependency libs.druid.spring.boot.starter.get().toString()
+        }
     }
 
     dependencies {

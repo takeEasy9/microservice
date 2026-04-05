@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     // 核心依赖：通用API契约 + WebFlux核心（生产依赖）
-    api project(':common:common-web-core')
+    implementation project(':common:common-web-core')
     api 'org.springframework.boot:spring-boot-starter-webflux'
 
     // 测试依赖：

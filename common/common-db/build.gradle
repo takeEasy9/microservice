@@ -6,23 +6,13 @@ plugins {
 // 依赖配置（仅保留common-db专属依赖，版本全靠根项目BOM管理）
 dependencies {
     // 核心依赖：依赖common-spring（自动继承Spring基础能力+测试依赖）
-    api project(':common:common-spring')
-
+    implementation project(':common:common-core')
     // Spring Data JPA核心依赖(Spring Boot Starter，版本由根BOM统一)
     api 'org.springframework.boot:spring-boot-starter-data-jpa'
-
-    // 数据库驱动(按需选择，示例用MySQL8，版本由根BOM/自定义toml管理)
-    // 注意：驱动建议用runtimeOnly（仅运行时需要，编译时无需依赖）
-    runtimeOnly 'com.mysql:mysql-connector-j'
-    implementation 'com.alibaba:druid-spring-boot-starter'
-
-    // 可选：JPA简化工具（如Lombok，若项目已引入可省略）
-    // compileOnly 'org.projectlombok:lombok'
-    // annotationProcessor 'org.projectlombok:lombok'
-
-    // 测试依赖：复用common-spring传递的spring-boot-starter-test（无需重复声明）
-    // 测试专用数据库驱动（嵌入式H2，避免依赖真实数据库）
-    testRuntimeOnly 'com.h2database:h2'
+    // MySQL驱动
+    api libs.mysql.driver
+    // Druid 连接池
+    api libs.druid.spring.boot.starter
 }
 
 // 仅保留JPA测试专属配置（父项目已配置基础测试，此处补充JPA测试环境）

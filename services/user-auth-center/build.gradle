@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    alias(libs.plugins.spring.boot)
 }
 
 group = 'com.microservice'
@@ -10,8 +11,18 @@ repositories {
 }
 
 dependencies {
+    implementation project(':common:common-core')
+    implementation project(':common:common-spring')
+    implementation project(':common:common-db')
+    implementation project(':common:common-cache')
+    implementation project(':common:common-web-mvc')
+    implementation project(':common:common-spring-cloud')
+    implementation project(':common:common-call')
+    implementation project(':common:common-log')
+
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 test {

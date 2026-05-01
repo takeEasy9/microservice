@@ -1,4 +1,4 @@
-package com.microservice.common.core.constant;
+package com.microservice.common.core.constants;
 
 /**
  * @author takeEasy9
@@ -7,8 +7,8 @@ package com.microservice.common.core.constant;
  * @createDate 2026/3/18 11:02
  * @since 1.0.0
  */
-public class CommonCoreConstants {
-    private CommonCoreConstants() {
+public class Constants {
+    private Constants() {
         // 工具类不允许实例化
     }
 

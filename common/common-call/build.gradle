@@ -6,13 +6,8 @@ dependencies {
     // 生产依赖：纯Java工具 + Spring基础 + Web规范
     implementation project(':common:common-core')
     implementation project(':common:common-log')
-    // 后续使用 SpringBoot 3.2 新提供的声明式 HttpExchange
-    // 核心远程调用依赖(Feign，Spring Cloud BOM管理版本)
-    api 'org.springframework.cloud:spring-cloud-starter-openfeign'
-    // Feign配套：连接池(引用toml中的版本)
-    api  libs.feign.okhttp
-
-    // 测试依赖：仅复用common-spring的test基础，补充Feign测试
+    compileOnly 'org.springframework.boot:spring-boot-starter-logging'
+    // 测试依赖：仅复用common-spring的test基础
     testImplementation project(':common:common-spring')
 }
 
@@ -22,4 +17,3 @@ tasks.withType(Test).configureEach {
     systemProperty "spring.profiles.active", "test"
     jvmArgs '-Dfile.encoding=UTF-8'
 }
-

@@ -1,10 +1,10 @@
 [versions]
 # 基础版本
-java = "21"                          # JDK版本
-spring-boot = "3.5.13"
+java = "25"                          # JDK版本
+spring-boot = "4.0.5"
 spring-dependency-management = "1.1.7"
-spring-cloud-self = "2025.0.2"
-spring-cloud-alibaba = "2025.0.0.0"
+spring-cloud-self = "2025.1.1"
+spring-cloud-alibaba = "2025.1.0.0"
 spring-cloud-starter-loadbalancer = "5.0.1"
 
 # 非Spring生态依赖版本统一管理
@@ -13,13 +13,9 @@ commons-lang3 = "3.20.0"
 commons-io = "2.21.0"
 redisson = "4.2.0"
 caffeine = "3.2.3"
-feign-okhttp = "13.9.2"
 #数据库驱动
 mysql = "8.0.33"
-# 数据库连接池 Druid
-druid = "1.2.28"
-# 日志链路追踪
-skywalking = "9.6.0"
+
 
 [libraries]
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter"}
@@ -28,12 +24,7 @@ commonsLang3 = { module = "org.apache.commons:commons-lang3", version.ref = "com
 commonsIO = { module = "commons-io:commons-io", version.ref = "commons-io" }
 redisson-spring-boot-starter = { group = "org.redisson", name = "redisson-spring-boot-starter", version.ref = "redisson" }
 caffeine = { group = "com.github.ben-manes.caffeine", name = "caffeine", version.ref = "caffeine" }
-feign-okhttp = { group = "io.github.openfeign", name = "feign-okhttp", version.ref = "feign-okhttp" }
 mysql-driver = { group = "mysql", name = "mysql-connector-java", version.ref = "mysql" }
-druid-spring-boot-starter = { group = "com.alibaba", name = "druid-spring-boot-starter", version.ref = "druid" }
-# SkyWalking
-skywalking-toolkit-trace = { group = "org.apache.skywalking", name = "apm-toolkit-trace", version.ref = "skywalking" }
-skywalking-toolkit-logback = { group = "org.apache.skywalking", name = "apm-toolkit-logback-1.x", version.ref = "skywalking" }
 
 spring-cloud-starter-nacos-discovery = { group = "com.alibaba.cloud", name = "spring-cloud-starter-alibaba-nacos-discovery", version.ref = "spring-cloud-alibaba" }
 spring-cloud-starter-nacos-config = { group = "com.alibaba.cloud", name = "spring-cloud-starter-alibaba-nacos-config", version.ref = "spring-cloud-alibaba" }

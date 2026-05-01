@@ -1,7 +1,6 @@
 package com.microservice.common.call.annotation;
 
-import com.microservice.common.call.processor.RpcInterfaceScannerRegistrar;
-import org.springframework.context.annotation.Import;
+
 
 import java.lang.annotation.*;
 
@@ -29,7 +28,7 @@ import java.lang.annotation.*;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Documented
-@Import(RpcInterfaceScannerRegistrar.class)
+//@Import(RpcInterfaceScannerRegistrar.class)
 public @interface EnableRpcCall {
 
     /**

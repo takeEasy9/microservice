@@ -21,11 +21,12 @@ allprojects {
     version = "1.0-SNAPSHOT"
     description = "Spring Cloud 微服务项目"
 
-    // 仓库配置（统一阿里云镜像，提升下载速度）
+    // 仓库配置
     repositories {
         mavenLocal()
-        maven { url "https://maven.aliyun.com/repository/public" }
         mavenCentral()
+        maven { url "https://repo.spring.io/milestone" }
+        maven { url "https://maven.aliyun.com/repository/public" }
     }
 
     // JDK 21配置（全局统一）
@@ -72,8 +73,6 @@ subprojects {
         dependencies {
             // mysql 数据库驱动
             dependency libs.mysql.driver.get().toString()
-            // 连接池
-            dependency libs.druid.spring.boot.starter.get().toString()
         }
     }
 

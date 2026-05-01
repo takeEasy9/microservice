@@ -13,12 +13,14 @@ dependencies {
     // 基础依赖：只依赖最底层 common-core（无Spring）
     implementation project(':common:common-core')
 
-    // 1. 手动获取 traceId/spanId、埋点（必须）
-    api libs.skywalking.toolkit.trace
-    // 2. Logback 集成：日志输出 traceId（不会与SpringBoot自带logback冲突）
-    api libs.skywalking.toolkit.logback
     // 仅编译时需要运行时Spring已提供)
-    compileOnly 'org.slf4j:slf4j-api'
+    compileOnly 'org.springframework.boot:spring-boot-starter-logging'
+    compileOnly 'org.springframework.boot:spring-boot-autoconfigure'
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    // ==================== OpenTelemetry 分布式链路追踪 ====================
+    implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
+    implementation 'io.opentelemetry.instrumentation:opentelemetry-logback-appender-1.0:2.27.0-alpha'
 }
 
 // 测试配置

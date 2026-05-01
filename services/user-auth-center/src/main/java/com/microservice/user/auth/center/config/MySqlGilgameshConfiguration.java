@@ -3,10 +3,7 @@ package com.microservice.user.auth.center.config;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.orm.jpa.HibernateProperties;
-import org.springframework.boot.autoconfigure.orm.jpa.HibernateSettings;
-import org.springframework.boot.autoconfigure.orm.jpa.JpaProperties;
-import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
+import org.springframework.boot.jpa.EntityManagerFactoryBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -34,10 +31,6 @@ import java.util.Objects;
         basePackages = {"com.gilgamesh.persistence.repository.mysql.gilgamesh"})
 public class MySqlGilgameshConfiguration {
     @Autowired
-    private JpaProperties jpaProperties;
-    @Autowired
-    private HibernateProperties hibernateProperties;
-    @Autowired
     @Qualifier("mysqlGilgameshDataSource")
     private DataSource mysqlGilgameshDataSource;
 
@@ -59,7 +52,7 @@ public class MySqlGilgameshConfiguration {
     }
 
     private Map<String, Object> getProperties() {
-        Map<String, String> map = new HashMap<>();
+        Map<String, Object> map = new HashMap<>();
         // 批量操作优化
         map.put("hibernate.jdbc.batch_size", "50");
         map.put("hibernate.jdbc.batch_versioned_data", "true");
@@ -85,11 +78,7 @@ public class MySqlGilgameshConfiguration {
         // 方言优化（MySQL 8.0）
         map.put("hibernate.dialect", "org.hibernate.dialect.MySQLDialect");
         
-        // 会话上下文
-        map.put("hibernate.current_session_context_class", "org.springframework.orm.hibernate5.SpringSessionContext");
-        
-        this.jpaProperties.setProperties(map);
-        return this.hibernateProperties.determineHibernateProperties(this.jpaProperties.getProperties(), new HibernateSettings());
+        return map;
     }
 
     @Primary

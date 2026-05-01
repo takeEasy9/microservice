@@ -5,10 +5,16 @@ spring:
     active: dev
   config:
     import: optional:nacos:${spring.application.name}-${spring.profiles.active}.yaml?namespace=${spring.profiles.active}
+  threads:
+    threads:
+      virtual:
+        enabled: true # 开启虚拟线程
+    name:
+      prefix: "vt-app-"
   cloud:
     nacos:
       username: nacos
-      password:
+      password: nacos@admin$2026
       discovery:
         enable: true
         server-addr: localhost:8848
@@ -56,3 +62,25 @@ nacos:
       dir: ${user.dir}/logs/nacos
       # 日志级别
       level: info
+# 关闭所有 OpenTelemetry 上报，只保留本地 traceId/spanId 功能
+management:
+  # 核心：关闭 OTLP 上报
+  otlp:
+    metrics:
+      export:
+        enabled: false
+    tracing:
+      export:
+        enabled: false
+  # 关闭 metrics 推送
+  metrics:
+    export:
+      otlp:
+        enabled: false
+  # 关闭 tracing 自动上报
+  tracing:
+    enabled: true          # 保留 tracing 生成（必须 true，否则没有 traceId）
+    sampling:
+      probability: 1.0     # 采样率 100%
+    baggage:
+      enabled: true

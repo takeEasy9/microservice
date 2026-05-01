@@ -11,21 +11,9 @@ dependencies {
     api 'org.springframework.boot:spring-boot-starter-data-jpa'
     // MySQL驱动
     api libs.mysql.driver
-    // Druid 连接池
-    api libs.druid.spring.boot.starter
 }
 
 // 仅保留JPA测试专属配置（父项目已配置基础测试，此处补充JPA测试环境）
 tasks.withType(Test).configureEach {
     systemProperty "spring.profiles.active", "test"
 }
-
-// 可选：JPA打包优化（无特殊需求可删除）
-// jar {
-//     manifest {
-//         attributes(
-//             "Implementation-Description": "Common JPA Database Module",
-//             "JPA-Version": "3.1"
-//         )
-//     }
-// }

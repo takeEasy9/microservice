@@ -1,6 +1,6 @@
 package com.microservice.user.auth.center.config;
 
-import com.alibaba.druid.spring.boot.autoconfigure.DruidDataSourceBuilder;
+import com.zaxxer.hikari.HikariDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -13,7 +13,7 @@ import javax.sql.DataSource;
 /**
  * @author takeEasy9
  * @version 1.0.0
- * @description jpa 数据源
+ * @description JPA 数据源配置（HikariCP 连接池）
  * @createDate 2024/10/3 20:06
  * @since 1.0.0
  */
@@ -23,9 +23,9 @@ public class JpaDataSourceConfiguration {
 
     @Primary
     @Bean("mysqlGilgameshDataSource")
-    @ConfigurationProperties(prefix = "spring.datasource.druid.mysql.gilgamesh")
+    @ConfigurationProperties(prefix = "spring.datasource.hikari.mysql.gilgamesh")
     public DataSource mysqlGilgameshDataSource() {
-        log.info("Init mysqlGilgameshDataSource");
-        return DruidDataSourceBuilder.create().build();
+        log.info("Init mysqlGilgameshDataSource with HikariCP");
+        return new HikariDataSource();
     }
 }

@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        name: ai-mcp-server
+        version: 1.0.0
+        type: ASYNC
+        sse-message-endpoint: /mcp/message
+
+logging:
+  level:
+    root: DEBUG

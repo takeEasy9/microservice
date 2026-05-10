@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "tpapi": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-Dspring.main.web-application-type=none",
+        "-jar",
+        "D:\\dev\\workspace\\java\\microservice\\services\\mcp-stdio-server\\build\\libs\\mcp-stdio-server-1.0-SNAPSHOT.jar"
+      ]
+    }
+  }
+}

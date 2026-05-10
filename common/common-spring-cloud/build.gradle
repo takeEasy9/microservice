@@ -7,13 +7,19 @@ version = '1.0-SNAPSHOT'
 
 
 dependencies {
+    // ====================== Spring Cloud 核心 ======================
+    api 'org.springframework.cloud:spring-cloud-starter'
+    // 负载均衡
+    api libs.spring.cloud.starter.loadbalancer
+    // 限流 熔断 重试功能, 从 Spring Framework 7,开始，Spring 已经在 spring-context 模块中内置了一套原生的限流、重试功能
+    // 简单重试和并发控制，spring-context 自带的功能已经完全够用
+    api 'org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j'
+
     // ====================== Spring Cloud Alibaba 核心 ======================
     // Nacos 服务注册发现
     api libs.spring.cloud.starter.nacos.discovery
     // Nacos 配置中心
     api libs.spring.cloud.starter.nacos.config
-    // 负载均衡
-    api libs.spring.cloud.starter.loadbalancer
 
 }
 

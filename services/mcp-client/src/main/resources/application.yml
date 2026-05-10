@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: mcp-client
+  threads:
+    virtual:
+      enabled: true
+  ai:
+    openai:
+      api-key:
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          stream: true
+    mcp:
+      client:
+        request-timeout: 30s
+        callback:
+          enabled: true
+        sse:
+          enabled: true
+          connections:
+            server1:
+              url: http://127.0.0.1:8081
+        stdio:
+          enabled: true
+          servers-configuration: classpath:mcp-servers.json
